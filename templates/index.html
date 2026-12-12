@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<div class="hero">
+  <section>
+    <small>Computer science DII</small>
+    <h1>Abdurauf<br>Abdurasulov</h1>
+    <p>I am a first-year Computer Science student at Dushanbe Innovation Institute with a passion for mathematics and competitive programming.</p>
+    <a class="cta" href="/projects">Explore my projects →</a>
+  </section>
+  {% if photo %}
+  <img src="/static/moya_fotka.webp" alt="Abdurauf Abdurasulov">
+  {% else %}
+  <a href="/projects" aria-label="Explore my Tower of Hanoi project">
+    <svg viewBox="0 0 300 330" aria-hidden="true">
+      <rect width="300" height="330" rx="150" fill="#173f37"/>
+      <g stroke="#fcf4de" stroke-width="5" stroke-linecap="round">
+        <path d="M40 222H260 M77 222V114 M150 222V114 M223 222V114"/>
+      </g>
+      <g stroke-width="14" stroke-linecap="round" fill="none">
+        <path d="M52 210H102 M57 191H97 M62 172H92" stroke="#ff9765"/>
+        <path d="M132 210H168 M140 191H160 M218 210H228" stroke="#caf095"/>
+      </g>
+      <path d="M77 91Q150 16 223 91" fill="none" stroke="#caf095" stroke-width="2" stroke-dasharray="4 6"/>
+      <circle cx="150" cy="54" r="9" fill="#ff9765"/>
+      <text x="150" y="265" fill="white" text-anchor="middle" font-family="monospace">Tower of Hanoi</text>
+    </svg>
+  </a>
+  {% endif %}
+</div>
+{% endblock %}

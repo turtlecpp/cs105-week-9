@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %} · Abdurauf Abdurasulov</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/script.js"></script>
+</head>
+<body>
+<header>
+  <nav>
+    {% for path, label in [('/', 'Home'), ('/about', 'About'), ('/projects', 'Projects'), ('/contact', 'Contacts')] %}
+    <a href="{{ path }}" {% if request.path == path %}aria-current="page"{% endif %}>{{ label }}</a>
+    {% endfor %}
+  </nav>
+  <button id="theme">Dark mode</button>
+</header>
+
+<main>{% block content %}{% endblock %}</main>
+</body>
+</html>
